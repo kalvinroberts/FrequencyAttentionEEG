@@ -238,13 +238,15 @@
 
 <script>
   /* ===================== CONFIG – edit these ===================== */
-  var BOOKING_URL = "https://outlook.office.com/bookwithme/REPLACE-WITH-YOUR-BOOKINGS-LINK";
-  var RIGHTS_URL  = "https://REPLACE-WITH-LINK-TO-RIGHTS-PDF";   // "Forsøgspersonens rettigheder…"
-  var PDF_URL     = "";  // e.g. "information-sheet.pdf" if you upload it next to index.html; leave "" to hide
+  var BOOKING_URL = "https://bookings.cloud.microsoft/bookwithme/user/d3f9d4b697ed4613a9a15334ecff40ac@health.sdu.dk/meetingtype/RJlTQSh6Mky3hLrpyyNekA2?bookingcode=37f21976-ad4b-4000-909a-16ee8008619b&anonymous&ismsaljsauthenabled&ep=mlink";
+  var RIGHTS_URL_DA = "https://www.videnskabsetik.dk/deltagelse-i-kliniske-forsoeg/dine-rettigheder-som-forsoegsperson/forsoegspersoners-rettigheder-i-et-sundhedsvidenskabeligt-forskningsprojekt";   // "Forsøgspersonens rettigheder…"
+  var RIGHTS_URL_EN = "https://www.videnskabsetik.dk/deltagelse-i-kliniske-forsoeg/dine-rettigheder-som-forsoegsperson/forsoegspersoners-rettigheder-i-et-sundhedsvidenskabeligt-forskningsprojekt";  // "The rights of the subject…"
+  var PDF_URL     = "Information_RhyAtt_2026_2.pdf";  // e.g. "information-sheet.pdf" if you upload it next to index.html; leave "" to hide
   /* =============================================================== */
 
   document.querySelectorAll('.booking-link').forEach(function(a){ a.href = BOOKING_URL; });
-  document.querySelectorAll('.rights-link').forEach(function(a){ a.href = RIGHTS_URL; });
+  document.querySelectorAll('main[data-lang="da"] .rights-link').forEach(function(a){ a.href = RIGHTS_URL_DA; });
+  document.querySelectorAll('main[data-lang="en"] .rights-link').forEach(function(a){ a.href = RIGHTS_URL_EN; });
   document.querySelectorAll('.pdf-link').forEach(function(a){
     if (PDF_URL) { a.href = PDF_URL; } else { a.parentNode.style.display = 'none'; }
   });
@@ -269,7 +271,7 @@
     document.title = l === 'da'
       ? 'Deltagerinformation – EEG-studie, SDU'
       : 'Participant information – EEG study, SDU';
-    if (history.replaceState) history.replaceState(null, '', l === 'en' ? '#en' : '#da');
+    try { history.replaceState(null, '', l === 'en' ? '#en' : '#da'); } catch (e) { /* not allowed in some previews; harmless */ }
   }
   // Open in English if the link/QR ends with #en, or ?lang=en
   if (location.hash === '#en' || /[?&]lang=en/.test(location.search)) setLang('en'); else setLang('da');
