@@ -47,6 +47,10 @@
   [data-lang]{display:none}
   body.da [data-lang="da"], body.en [data-lang="en"]{display:block}
   body.da span[data-lang="da"], body.en span[data-lang="en"]{display:inline}
+  .jump{background:var(--soft);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 28px;font-size:16px}
+  .jump a{font-weight:600;white-space:nowrap}
+  html{scroll-behavior:smooth}
+  [id^="book-"]{scroll-margin-top:70px}
   .elig{text-align:left}
   .elig fieldset{border:0;margin:0 0 16px;padding:0}
   .elig legend{font-weight:600;margin-bottom:6px;padding:0;color:var(--ink)}
@@ -76,6 +80,7 @@
 <main data-lang="da" lang="da">
   <h1>Frekvenseffekter på opmærksomhed: et EEG-studie af samspillet mellem hjerne og stimulusrytmer</h1>
   <p class="sub">Deltagerinformation</p>
+  <p class="jump">Læs venligst informationen nedenfor. Nederst på siden finder du et link til at booke en tid.</p>
 
 
   <h2>1. Titel</h2>
@@ -134,7 +139,7 @@
   </div>
   <p>Med venlig hilsen<br>Kalvin Roberts &amp; Søren Krogh Andersen</p>
 
-  <div class="cta elig" data-l="da">
+  <div class="cta elig" data-l="da" id="book-da">
     <h2 style="margin-top:0">Kan du deltage?</h2>
     <p>Besvar venligst de to spørgsmål nedenfor, før du vælger en tid. Dine svar gemmes og sendes ikke nogen steder.</p>
     <fieldset><legend>Har du en synsnedsættelse, der ikke er korrigeret med briller eller kontaktlinser?</legend>
@@ -158,6 +163,7 @@
 <main data-lang="en" lang="en">
   <h1>Frequency effects on attention: An EEG study of the interaction between brain and stimulus rhythms</h1>
   <p class="sub">Participant information</p>
+  <p class="jump">Please read the information below. A link to book a session is at the bottom of this page.</p>
 
 
   <h2>1. Title</h2>
@@ -216,7 +222,7 @@
   </div>
   <p>Kind regards,<br>Kalvin Roberts &amp; Søren Krogh Andersen</p>
 
-  <div class="cta elig" data-l="en">
+  <div class="cta elig" data-l="en" id="book-en">
     <h2 style="margin-top:0">Can you take part?</h2>
     <p>Please answer the two questions below before choosing a time. Your answers are not stored or sent anywhere.</p>
     <fieldset><legend>Do you have a visual impairment that is not corrected by glasses or contact lenses?</legend>
@@ -274,7 +280,7 @@
     try { history.replaceState(null, '', l === 'en' ? '#en' : '#da'); } catch (e) { /* not allowed in some previews; harmless */ }
   }
   // Open in English if the link/QR ends with #en, or ?lang=en
-  if (location.hash === '#en' || /[?&]lang=en/.test(location.search)) setLang('en'); else setLang('da');
+  if (location.hash === '#en' || location.hash === '#book-en' || /[?&]lang=en/.test(location.search)) setLang('en'); else setLang('da');
 </script>
 </body>
 </html>
